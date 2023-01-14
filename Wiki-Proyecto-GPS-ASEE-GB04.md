@@ -465,7 +465,7 @@ Factory Method es un patrón de diseño creacional que proporciona una interfaz 
 
 La realización de este proyecto nos ha supuesto un gran desafío, hemos aprendido desde cero el funcionamiento de un entorno de desarrollo android como es Android Studio así como todas las herramientas utilizadas para crear aplicaciones Android. Al ser dos integrantes en el grupo el trabajo ha sido mayor pero no un impedimento para terminarlo ya que la comunicación y el trabajo en equipo ha sido constante. Este proyecto además al combinarlo con la asignatura de GPS nos ha ayudado a integrar esa planificación previamente realizada con la implementación del software, lo que nos servirá para un futuro trabajo. En resumen, ha sido un trabajo costoso pero gratificante al aprender bastante sobre Android, asentar mejor nuestros conocimientos de programación en Java y trabajar en equipo.
 
-Por ultimo agradecer el trabajo que ilustradora <a href="https://www.instagram.com/monikeey/">@monikey</a> ha realizado para dibujar el logo y fondo de nuestra aplicación.
+Por ultimo, agradecer el trabajo que ilustradora <a href="https://www.instagram.com/monikeey/">@monikey</a> ha realizado para dibujar el logo y fondo de nuestra aplicación.
 
 
 
