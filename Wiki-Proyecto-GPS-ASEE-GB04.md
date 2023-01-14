@@ -328,7 +328,7 @@ En tercer lugar vamos a analizar las incidencias realizadas y pendientes para el
 
 Como podemos ver arriba a la derecha, tiene realizadas 32 incidencias de las 122 que tiene que hacer para completar su parte del proyecto. Debajo podemos ver un desglose de las incidencias que tiene que hacer y el estado en el que se encuentran.
 
-# Diseño de la interfaz de usuario
+# Diseño inicial de la interfaz de usuario
 
 ## Mockup
 ![image](https://user-images.githubusercontent.com/94077050/196399491-60e8acbc-1ef6-41fd-bff9-a353c93314d3.png)
@@ -359,3 +359,23 @@ El diagrama de fujo sería el siguiente:
 En el diagrama de flujo podemos ver que la aplicación se inicia en la pantalla de inicio y desde allí podremos iniciar sesión, registrarnos o acceder directamente a la pantalla principal de la app sin realizar ninguno de estos dos casos, en el caso de que queramos registrarnos tendremos que pasar por la pantalla de inicio de sesión.
 A partir de la pantalla principal podremos acceder a través de un menú lateral a las diferentes secciones que tiene la app como acceder a los videojuegos en seguimiento, ver tus amigos, ver tus videojuegos favoritos o tus videojuegos recomendados, buscar un juego o editar tu perfil. En el caso de ver la pantalla de seguimiento, amigos, videojuegos favoritos o videojuegos recomendados se mostrarán una lista de estos. Desde la pantalla de mis amigos podrás acceder a sus videojuegos recomendados.
 Por último, desde cualquier pantalla en la que haya una lista de videojuegos podremos acceder a los detalles pulsando sobre él.
+
+#Estado del proyecto en la reunión seguimiento y decisiones tomadas
+
+En la reunión de seguimiento, el proyecto no estaba terminado y se tomaron las siguientes decisiones para continuar con su realización. Al ser dos integrantes en el grupo se solicitó reducir el número de casos de uso y tras comentarlo con el profesor algunos de los casos de uso fueron eliminados de la versión final y otros fueron modificados. 
+Los casos de uso eliminados fueron:
+* Añadir valoración
+* Añadir a recomendados
+* Actualizar valoración
+* Borrar valoración 
+* Borrar recomendado
+* Enviar notificación
+* Ver lista de recomendados
+
+Los casos de uso modificados y añadidos son:
+* Buscar videojuego pasará a ser buscar y listar videojuegos
+* Se añade comparar precios
+* Se añade Ver lista de seguimientos
+* Se añade Ir a la oferta
+
+
