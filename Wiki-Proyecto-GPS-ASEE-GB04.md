@@ -455,7 +455,7 @@ Singleton es un patrón de diseño creacional que nos permite asegurarnos de que
 
 ![Patrón singleton](https://user-images.githubusercontent.com/94077108/212482066-87a2a74d-0406-405c-8a7b-3c08d0a03083.png)
 
-5. Factory
+### 5. Factory
 
 Factory Method es un patrón de diseño creacional que proporciona una interfaz para crear objetos en una superclase, mientras permite a las subclases alterar el tipo de objetos que se crearán.
 
