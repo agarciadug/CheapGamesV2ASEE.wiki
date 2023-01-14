@@ -392,12 +392,15 @@ Tras haber tratados los cambios anteriores sobre los casos de uso se nos hizo ne
 
 * Mapa de navegación
 
-![Mapa de navegación](https://user-images.githubusercontent.com/94077108/212480402-445459d5-95f6-4f06-95db-5cdb01d372ba.png)
+![Mapa de navegación](https://user-images.githubusercontent.com/94077108/212480934-41a8aa30-2505-431a-88a6-a6f987e083e0.png)
+
+Como se puede observar han desaparecido las pantallas pertenecientes a los casos de uso eliminados y se han actualizado las pantallas al diseño final de la aplicación.
+
 
 * Diagrama de flujo
 
-![diagrama flujo](https://user-images.githubusercontent.com/94077108/212480529-eca741ca-f8e4-47bf-925e-106d1fef80ea.png)
+![diagrama flujo](https://user-images.githubusercontent.com/94077108/212480952-81827e9a-8c08-4f2a-8ecd-7a7b5bd3afaa.png)
 
-
+Como se puede observar ahora para viajar por los distintos menús de la aplicación se va a usar el patrón de navegación Navigation Drawer, excepto para la búsqueda que podrá ser accedida las diferentes pantallas de la aplicación.
 
 
