@@ -382,7 +382,7 @@ Los casos de uso modificados y añadidos son:
 
 Tras haber tratados los cambios anteriores sobre los casos de uso se nos hizo necesario realizar cambios en el mockup, el mapa de navegación de la aplicación y en el diagrama de flujo. El resultado fue el siguiente:
 
-* Mockup
+## Mockup
 
 ![image](https://user-images.githubusercontent.com/94077108/212480258-a86d2e14-c20b-4358-8ce8-4300627d2df4.png)
 
@@ -390,14 +390,14 @@ Tras haber tratados los cambios anteriores sobre los casos de uso se nos hizo ne
 
 ![image](https://user-images.githubusercontent.com/94077108/212480299-7caefbbc-d589-4d9f-a36b-c964b455178b.png)
 
-* Mapa de navegación
+## Mapa de navegación
 
 ![Mapa de navegación](https://user-images.githubusercontent.com/94077108/212480934-41a8aa30-2505-431a-88a6-a6f987e083e0.png)
 
 Como se puede observar han desaparecido las pantallas pertenecientes a los casos de uso eliminados y se han actualizado las pantallas al diseño final de la aplicación.
 
 
-* Diagrama de flujo
+## Diagrama de flujo
 
 ![diagrama flujo](https://user-images.githubusercontent.com/94077108/212480952-81827e9a-8c08-4f2a-8ecd-7a7b5bd3afaa.png)
 
@@ -418,13 +418,13 @@ El proyecto final tiene las siguientes características:
 
 # Diagrama de componentes y Patrones de arquitectura 
 
-* Diagrama de componentes
+## Diagrama de componentes
 
 ![Diagrama de componentes](https://user-images.githubusercontent.com/94077108/212481574-87580e87-59d2-43e4-9359-9fc0ad352ca2.png)
 
 En él podemos ver cómo se relacionan las distintas clases dentro de la aplicación. En primer lugar se sitúa la vista (View) que contiene todas las clases encargadas de la funcionalidad de los objetos que se muestran pantalla y aplicarles su diseño, esta tiene una relación con los View Model para tener actualizados los elementos que se van a mostrar y para ello necesita obtener los datos tanto de los juegos como de las ofertas (deals), y esto lo puede hacer a través de la base de datos accediendo a los objetos DAO con peticiones a la base de datos o a través de peticiones a la API remota de la aplicación, en este caso CheapShark.
 
-* Patrones de diseño
+## Patrones de diseño
 
 1. Patrón Model-View-ViewModel (MVVM)
 
@@ -460,6 +460,11 @@ Singleton es un patrón de diseño creacional que nos permite asegurarnos de que
 Factory Method es un patrón de diseño creacional que proporciona una interfaz para crear objetos en una superclase, mientras permite a las subclases alterar el tipo de objetos que se crearán.
 
 ![Patrón factory](https://user-images.githubusercontent.com/94077108/212482108-30f66cbc-e423-4612-bf72-d0d65843292d.png)
+
+# Reflexión sobre el trabajo desarrollado
+
+La realización de este proyecto nos ha supuesto un gran desafío, hemos aprendido desde cero el funcionamiento de un entorno de desarrollo android como es Android Studio así como todas las herramientas utilizadas para crear aplicaciones Android. Al ser dos integrantes en el grupo el trabajo ha sido mayor pero no un impedimento para terminarlo ya que la comunicación y el trabajo en equipo ha sido constante. Este proyecto además al combinarlo con la asignatura de GPS nos ha ayudado a integrar esa planificación previamente realizada con la implementación del software, lo que nos servirá para un futuro trabajo. En resumen, ha sido un trabajo costoso pero gratificante al aprender bastante sobre Android, asentar mejor nuestros conocimientos de programación en Java y trabajar en equipo.
+
 
 
 
