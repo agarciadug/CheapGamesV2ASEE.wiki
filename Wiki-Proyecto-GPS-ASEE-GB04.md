@@ -403,4 +403,67 @@ Como se puede observar han desaparecido las pantallas pertenecientes a los casos
 
 Como se puede observar ahora para viajar por los distintos menús de la aplicación se va a usar el patrón de navegación Navigation Drawer, excepto para la búsqueda que podrá ser accedida las diferentes pantallas de la aplicación.
 
+# Principales características del proyecto final
+
+El proyecto final tiene las siguientes características:
+* El usuario podrá registrarse en la aplicación con un nombre de usuario, correo y contraseña
+* El usuario podrá iniciar sesión en la aplicación con su previo registro.
+* El usuario podrá modificar sus datos personales desde la pestaña ajustes en el menú desplegable lateral
+* El usuario podrá eliminar su cuenta desde la pestaña ajustes en el menú desplegable lateral
+* El usuario podrá buscar videojuegos desde el icono de la lupa en la parte superior izquierda de la pantalla. Se le mostrarán los resultados de su búsqueda en un listado.
+* El usuario podrá desde el listado de búsqueda de videojuegos acceder al detalle del mismo.
+* El usuario podrá añadir o dejar de seguir el videojuego
+* El usuario podrá ver los juegos que tiene en seguimiento desde la pestaña Seguimiento en el menú desplegable lateral.
+* El usuario podrá entrar como invitado en la aplicación y solo tendrá disponible la funcionalidad de búsqueda.
+
+# Diagrama de componentes y Patrones de arquitectura 
+
+* Diagrama de componentes
+
+![Diagrama de componentes](https://user-images.githubusercontent.com/94077108/212481574-87580e87-59d2-43e4-9359-9fc0ad352ca2.png)
+
+En él podemos ver cómo se relacionan las distintas clases dentro de la aplicación. En primer lugar se sitúa la vista (View) que contiene todas las clases encargadas de la funcionalidad de los objetos que se muestran pantalla y aplicarles su diseño, esta tiene una relación con los View Model para tener actualizados los elementos que se van a mostrar y para ello necesita obtener los datos tanto de los juegos como de las ofertas (deals), y esto lo puede hacer a través de la base de datos accediendo a los objetos DAO con peticiones a la base de datos o a través de peticiones a la API remota de la aplicación, en este caso CheapShark.
+
+* Patrones de diseño
+
+1. Patrón Model-View-ViewModel (MVVM)
+
+El patrón de arquitectura MVVM se refiere a un modelo de diseño que tiene el objetivo de llevar a cabo la separación del apartado de la interfaz de usuario (View) de la parte lógica (Model). Esto lo hace con el objetivo de que el aspecto visual sea completamente independiente.
+
+El recurso de ViewModel, por su lado, destaca como el componente que se encargará de servir como puente entre la interacción de la Vista (View) y el Modelo (Model).
+
+De manera que, para hacer uso del patrón de arquitectura MVVM, se debe comprender la manera en la que se factoriza el código de las aplicaciones en las clases adecuadas y entender su interacción con los componentes del diseño.
+
+A continuación se muestra una imagen de la estructura de este patrón:
+![Patrón MVVM](https://user-images.githubusercontent.com/94077108/212481648-326652f2-9950-41c7-ad54-10a903bb3156.png)
+
+2. Repository
+
+El patrón repository consiste en separar la lógica que recupera los datos y los asigna a un modelo de entidad de la lógica de negocios que actúa sobre el modelo, esto permite que la lógica de negocios sea independiente del tipo de dato que comprende la capa de origen de datos, en pocas palabras un repositorio media entre el dominio y las capas de mapeo de datos, actuando como una colección de objetos de dominio en memoria.
+
+![Patrón repository](https://user-images.githubusercontent.com/94077108/212481818-4db4310c-d862-4904-b3c3-4e98775781ad.png)
+
+3. Observer
+
+El patrón de diseño Observer  ofrece la posibilidad de definir una dependencia uno a uno entre dos o más objetos para transmitir todos los cambios de un objeto concreto de la forma más sencilla y rápida posible. Para conseguirlo, puede registrarse en un objeto (observado) cualquier otro objeto, que funcionará como observador. El primer objeto, también llamado sujeto, informa a los observadores registrados cada vez que es modificado.
+
+![Patrón observer](https://user-images.githubusercontent.com/94077108/212482011-91cf8e0f-0f75-4b36-9f6a-c625754daada.png)
+
+4. Singleton
+
+Singleton es un patrón de diseño creacional que nos permite asegurarnos de que una clase tenga una única instancia, a la vez que proporciona un punto de acceso global a dicha instancia.
+
+![Patrón singleton](https://user-images.githubusercontent.com/94077108/212482066-87a2a74d-0406-405c-8a7b-3c08d0a03083.png)
+
+5. Factory
+
+Factory Method es un patrón de diseño creacional que proporciona una interfaz para crear objetos en una superclase, mientras permite a las subclases alterar el tipo de objetos que se crearán.
+
+![Patrón factory](https://user-images.githubusercontent.com/94077108/212482108-30f66cbc-e423-4612-bf72-d0d65843292d.png)
+
+
+
+
+
+
 
