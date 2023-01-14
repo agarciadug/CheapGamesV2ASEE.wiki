@@ -360,7 +360,7 @@ En el diagrama de flujo podemos ver que la aplicación se inicia en la pantalla 
 A partir de la pantalla principal podremos acceder a través de un menú lateral a las diferentes secciones que tiene la app como acceder a los videojuegos en seguimiento, ver tus amigos, ver tus videojuegos favoritos o tus videojuegos recomendados, buscar un juego o editar tu perfil. En el caso de ver la pantalla de seguimiento, amigos, videojuegos favoritos o videojuegos recomendados se mostrarán una lista de estos. Desde la pantalla de mis amigos podrás acceder a sus videojuegos recomendados.
 Por último, desde cualquier pantalla en la que haya una lista de videojuegos podremos acceder a los detalles pulsando sobre él.
 
-#Estado del proyecto en la reunión seguimiento y decisiones tomadas
+# Estado del proyecto en la reunión seguimiento y decisiones tomadas
 
 En la reunión de seguimiento, el proyecto no estaba terminado y se tomaron las siguientes decisiones para continuar con su realización. Al ser dos integrantes en el grupo se solicitó reducir el número de casos de uso y tras comentarlo con el profesor algunos de los casos de uso fueron eliminados de la versión final y otros fueron modificados. 
 Los casos de uso eliminados fueron:
@@ -377,5 +377,27 @@ Los casos de uso modificados y añadidos son:
 * Se añade comparar precios
 * Se añade Ver lista de seguimientos
 * Se añade Ir a la oferta
+
+# Mockup, mapa de navegación y diagrama de flujo final
+
+Tras haber tratados los cambios anteriores sobre los casos de uso se nos hizo necesario realizar cambios en el mockup, el mapa de navegación de la aplicación y en el diagrama de flujo. El resultado fue el siguiente:
+
+* Mockup
+
+![image](https://user-images.githubusercontent.com/94077108/212480258-a86d2e14-c20b-4358-8ce8-4300627d2df4.png)
+
+![image](https://user-images.githubusercontent.com/94077108/212480276-ba67e298-8b07-473a-8696-add2d86ba2ed.png)
+
+![image](https://user-images.githubusercontent.com/94077108/212480299-7caefbbc-d589-4d9f-a36b-c964b455178b.png)
+
+* Mapa de navegación
+
+![Mapa de navegación](https://user-images.githubusercontent.com/94077108/212480402-445459d5-95f6-4f06-95db-5cdb01d372ba.png)
+
+* Diagrama de flujo
+
+![diagrama flujo](https://user-images.githubusercontent.com/94077108/212480529-eca741ca-f8e4-47bf-925e-106d1fef80ea.png)
+
+
 
 
