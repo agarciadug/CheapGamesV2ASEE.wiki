@@ -426,7 +426,7 @@ En él podemos ver cómo se relacionan las distintas clases dentro de la aplicac
 
 ## Patrones de diseño
 
-1. Patrón Model-View-ViewModel (MVVM)
+### 1. Patrón Model-View-ViewModel (MVVM)
 
 El patrón de arquitectura MVVM se refiere a un modelo de diseño que tiene el objetivo de llevar a cabo la separación del apartado de la interfaz de usuario (View) de la parte lógica (Model). Esto lo hace con el objetivo de que el aspecto visual sea completamente independiente.
 
@@ -437,19 +437,19 @@ De manera que, para hacer uso del patrón de arquitectura MVVM, se debe comprend
 A continuación se muestra una imagen de la estructura de este patrón:
 ![Patrón MVVM](https://user-images.githubusercontent.com/94077108/212481648-326652f2-9950-41c7-ad54-10a903bb3156.png)
 
-2. Repository
+### 2. Repository
 
 El patrón repository consiste en separar la lógica que recupera los datos y los asigna a un modelo de entidad de la lógica de negocios que actúa sobre el modelo, esto permite que la lógica de negocios sea independiente del tipo de dato que comprende la capa de origen de datos, en pocas palabras un repositorio media entre el dominio y las capas de mapeo de datos, actuando como una colección de objetos de dominio en memoria.
 
 ![Patrón repository](https://user-images.githubusercontent.com/94077108/212481818-4db4310c-d862-4904-b3c3-4e98775781ad.png)
 
-3. Observer
+### 3. Observer
 
 El patrón de diseño Observer  ofrece la posibilidad de definir una dependencia uno a uno entre dos o más objetos para transmitir todos los cambios de un objeto concreto de la forma más sencilla y rápida posible. Para conseguirlo, puede registrarse en un objeto (observado) cualquier otro objeto, que funcionará como observador. El primer objeto, también llamado sujeto, informa a los observadores registrados cada vez que es modificado.
 
 ![Patrón observer](https://user-images.githubusercontent.com/94077108/212482011-91cf8e0f-0f75-4b36-9f6a-c625754daada.png)
 
-4. Singleton
+### 4. Singleton
 
 Singleton es un patrón de diseño creacional que nos permite asegurarnos de que una clase tenga una única instancia, a la vez que proporciona un punto de acceso global a dicha instancia.
 
