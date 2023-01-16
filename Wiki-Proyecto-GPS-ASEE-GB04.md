@@ -461,11 +461,21 @@ Factory Method es un patrón de diseño creacional que proporciona una interfaz 
 
 ![Patrón factory](https://user-images.githubusercontent.com/94077108/212482108-30f66cbc-e423-4612-bf72-d0d65843292d.png)
 
+# Aspectos estéticos
+
+* Logo de la aplicación: se ha creado un logo que aparece como icono de la aplicación y en diferentes partes de la interfaz. Para ello hemos modificado los archivos ic_launcher seleccionando la imagen correspondiente a nuestro icono, realizando los siguiente pasos: File > New > Image Asset > Poner dirección de la imagen en el path de Source Asset.
+
+* TextView: se ha creado un fichero XML y se le ha asociado para cambiar su estética con fondo blanco y bordes negros. Para aplicarlos se ha de especificar en cada TextView el diseño que se va a aplicar, concretamente tuvimos que incluir la siguiente línea en el archivo XML android:background="@drawable/edit_text_style".
+
+* Fondo de la aplicación: se ha establecido un fondo personalizado para la aplicación. Para ello hemos importado una imagen a la carpeta drawable con el fondo y en las actividades o fragments que queremos que se nos aplique el fondo hemos incluido la siguiente línea android:background="@drawable/fondoapp" al inicio del fichero XML en el que se declara el tipo de layout que se va a mostrar.
+
+* Elementos RecyclerView: se ha establecido un diseño para mostrar los datos de los videojuegos o las distintas ofertas que tiene un videojuego. Para ello hemos modificado el diseño en el archivo XML que se aplica al mostrar un objeto de un RecyclerView. 
+
+Por ultimo, agradecer el trabajo que la ilustradora <a href="https://www.instagram.com/monikeey/">@monikey</a> ha realizado para dibujar el logo y fondo de nuestra aplicación.
+
 # Reflexión sobre el trabajo desarrollado
 
 La realización de este proyecto nos ha supuesto un gran desafío, hemos aprendido desde cero el funcionamiento de un entorno de desarrollo android como es Android Studio así como todas las herramientas utilizadas para crear aplicaciones Android. Al ser dos integrantes en el grupo el trabajo ha sido mayor pero no un impedimento para terminarlo ya que la comunicación y el trabajo en equipo ha sido constante. Este proyecto además al combinarlo con la asignatura de GPS nos ha ayudado a integrar esa planificación previamente realizada con la implementación del software, lo que nos servirá para un futuro trabajo. En resumen, ha sido un trabajo costoso pero gratificante al aprender bastante sobre Android, asentar mejor nuestros conocimientos de programación en Java y trabajar en equipo.
-
-Por ultimo, agradecer el trabajo que la ilustradora <a href="https://www.instagram.com/monikeey/">@monikey</a> ha realizado para dibujar el logo y fondo de nuestra aplicación.
 
 
 
