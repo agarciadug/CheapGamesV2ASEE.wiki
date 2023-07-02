@@ -234,7 +234,11 @@ La API de CheapShark ha sido la fuente de datos remoto de la aplicación, ha sid
 
 Se ha optado por optar como fuente de datos remota la API de CheapShark ya que provee de forma gratuita gran cantidad de datos acerca de los videojuegos así como sus ofertas de las diferentes tiendas.
 
+Se he optado por optar como fuente de datos local RoomDB ya que como hemos visto en clase simplifica considerablemente el proceso de trabajar con bases de datos en Android proporcionando una capa de abstracción con SQLite y soporta LiveData.
+
 Se ha decidido que finalmente para acceder a la aplicación el usuario tenga que registrarse obligatoriamente ya que si no lo hacia las funcionalidades ofrecidas eran muy excasas.
+
+Para conservar el tema de la aplicación, es decir, si es modo oscuro o claro se han utilizado las preferencias de android ya que es una forma fácil de mantener la configuración cuando la aplicación no se usa.
 
 Como se ha comentado anteriormente el patrón más adecuado para cumplir las necesidades de la aplicación es el patrón _Bottom Navigation_ ya que el numero de pantallas es pequeño y así se dota a la aplicación de más simplicidad y rapidez de acceso desde cualquier pantalla. 
 
@@ -320,9 +324,17 @@ A continuación, se explica cómo se utiliza el patrón Observer en la aplicaci�
 
 4. Actualización de la interfaz de usuario: Cuando se reciben las actualizaciones de los datos, los componentes observadores pueden actualizar su interfaz de usuario en consecuencia. Por ejemplo, en las clase `BestDealsFragment`, se actualiza las lista de videojuegos y ofertas en respuesta a las actualizaciones de los LiveData correspondientes.
 
-## Diagrama de componentes
+## Diagrama de componentes de la refactorización
 
 ![Diagrama_de_componentes drawio](https://github.com/agarciadug/CheapGamesV2ASEE/assets/94077050/f17d0114-c56c-47c7-b3e4-5dd20c5e1c56)
+
+Dentro de la aplicación, las distintas clases están interrelacionadas para proporcionar su funcionalidad. En primer lugar, encontramos la capa de vista (View), que engloba todas las clases encargadas de la presentación y diseño de los objetos en pantalla. Esta capa se comunica con los View Model para mantener actualizados los elementos que serán mostrados. Para lograr esto, los View Model obtienen los datos de la base de datos local.
+
+La base de datos local actúa como una fuente de datos centralizada y previamente cargada. Los datos se obtienen inicialmente desde la API remota (CheapShark) y se almacenan en la base de datos local. A partir de ese momento, los View Model acceden a los datos almacenados en la base de datos local, en lugar de realizar peticiones constantes a la API remota. Esto proporciona una mejora en el rendimiento y reduce la dependencia de la conexión de red.
+
+El Repository es el encargado de mantener actualizados los datos en la base de datos local. Utiliza la API remota para obtener los datos más recientes y los actualiza en la base de datos local. De esta manera, el Repository se encarga de sincronizar los datos entre la fuente remota y la local, garantizando que los View Model siempre tengan acceso a los datos actualizados.
+
+Los datos utilizados en la aplicación se obtienen de la fuente local, que se carga previamente con los datos de la fuente remota. El Repository se encarga de mantener los datos actualizados en la base de datos local, lo que permite un acceso eficiente y rápido a los datos por parte de los View Model. Esto mejora el rendimiento de la aplicación y reduce la dependencia de la conexión de red.
 
 
 # Aspectos estéticos
