@@ -98,10 +98,114 @@ Las pantallas que se han diseñado son las siguientes:
 
 - Búsqueda: En esta pantalla el usuario puede buscar un videojuego introduciendo el título y se muestra un listado con los videojuegos encontrados con el mismo.
 
-- Detalle videojuego: En esta pantalla se muestra los detalles de las ofertas de un determinado videojuego en forma de listado.
+- Detalle videojuego: En esta pantalla se muestra los detalles de las ofertas de un determinado videojuego en forma de listado. Además de un botón para añadir o quitar de seguimiento.
 
+- Seguimiento: En esta pantalla se muestra un listado de aquellos videojuegos que el usuario ha añadido a seguimiento.
+
+- Editar perfil: En esta pantalla el usuario puede editar los datos que introdujo al registrarse así como cerrar sesión y borrar su cuenta.
+
+- Preferencias: En esta pantalla se editan parámetros como el tema de la aplicación.
+
+- Redirección web: Al pulsar en una oferta, el usuario navegará a internet mediante un navegador a la web oficial de la tienda.
 
 ### Explicación de los patrones de navegación elegidos
+
+En la aplicación desarrollada se han incluido 2 patrones de navegación diferentes.
+
+Se ha utilizado _Bottom Navigation_ ya que mediante cuatro botones en la parte inferior de la aplicación se puede navegar a cualquier parte de la misma. Navegación en listas, se ha incluido ya que es el más adecuado para gestionar listas de elementos relacionados.
+
+El _Bottom Navigation_ se justifica porque se desea conseguir una navegación rápida y directa entre las diferentes vistas, en versiones anteriores del proyecto, se utilizaba _Navigation Drawer_ pero el número de elementos era muy corto para la implementación del mismo por eso en el _Bottom Navigatio_n con únicamente cuatro apartados (Home, Seguimiento, Editar usuario y Preferencias) se puede navegar con facilidad a cualquier apartado de la aplicación.
+
+El de Listas se justifica porque las pantallas están relacionadas por colección y porque el uso de listas de desplazamiento vertical es el tipo más sencillo de interfaz. En la aplicación se encuentra la lista de videojuegos, y si se selecciona un videojuego concreto se podrá acceder a la lista de ofertas de ese videojuego. Además se utiliza este patrón en la home y lista de seguimiento.
+
+También comentar que incluye botón atrás para volver del detalle de un videojuego.
+ 
 ### Diagrama
+
+El flujo de navegación se desarrollará de la siguiente forma:
+
+Se comienza en la pantalla de inicio, donde aparecen dos botones, uno para iniciar sesión y otro para registrarse en la aplicaión.
+
+Si navega hacia registrarse, el usuario puede introducir los datos para registrase en la aplicación. Si navega hacia iniciar sesión, el usuario puede iniciar sesión en la aplicación utilizando sus datos de registro.
+
+Una vez se inicie sesión se accederá a la pantalla home donde se le muestran las ofertas destacadas. Desde ahí podrá navegar a las siguientes pantallas: 
+
+- Búsqueda de videojuego: desde la lupa que hay en la parte superior derecha de la pantalla. Al buscar un videojuego le aparece un listado con los resultados y si selecciona alguno de ellos navegará a los detalles del videojuego mostrando su lista de ofertas y el botón seguimiento. Si navega ha una oferta se le redireccionará a la tienda donde puede comprar el videojuego.
+- Listado de seguimiento: desde el segundo apartado del _Bottom Navigation_.
+- Editar perfil: desde el tercer apartado del _Bottom Navigation_.
+- Preferencias: desde el cuarto apartado del _Bottom Navigation_.
+
+Se puede observar el diagrama con los patrones de navegación en la siguiente imagen:
+
+![Diagrama drawio](https://github.com/agarciadug/CheapGamesV2ASEE/assets/94077050/236a3340-1a2a-4d9f-a53f-b2f430381ad7)
+
 ## Diseño de la IU
 ### Mockup
+![Mockup](https://github.com/agarciadug/CheapGamesV2ASEE/assets/94077050/3423e7ce-621c-4f49-9654-c33cf229ee99)
+
+# Implementación
+## Funcionamiento de la aplicación
+1. Registro e inicio de sesión:
+> * Los usuarios pueden crear una cuenta en la aplicación proporcionando su nombre de usuario, correo electrónico y contraseña.
+> * Los usuarios pueden iniciar sesión en la aplicación utilizando las credenciales de registro previas.
+
+2. Modificación de datos personales:
+> * Los usuarios tienen la posibilidad de actualizar sus datos personales desde la pestaña "Ajustes" en el menú inferior.
+
+3. Cierre de sesión y eliminación de cuenta:
+> * Los usuarios pueden cerrar sesión en la aplicación desde la pestaña "Ajustes" en el menú inferior.
+> * También tienen la opción de eliminar permanentemente su cuenta desde la misma ubicación.
+
+4. Exploración de videojuegos:
+> * En la pantalla de inicio, los usuarios pueden encontrar un listado de videojuegos con las mejores ofertas disponibles.
+
+5. Búsqueda de videojuegos:
+> * Los usuarios pueden buscar videojuegos utilizando el icono de lupa en la esquina superior derecha de la pantalla.
+> * Los resultados de la búsqueda se presentan en forma de lista.
+
+6. Detalle del videojuego:
+> * Al seleccionar un videojuego de la lista de búsqueda, los usuarios pueden acceder a una pantalla con información detallada sobre el juego.
+
+7. Ofertas y tiendas:
+> * Desde la pantalla de detalle del videojuego, los usuarios pueden ver las ofertas disponibles para ese juego en particular.
+> * Tienen la opción de navegar a la tienda correspondiente utilizando un navegador integrado en la aplicación.
+
+8. Seguimiento de videojuegos:
+> * Los usuarios pueden seguir o dejar de seguir un videojuego según sus preferencias.
+> * Pueden acceder al listado de juegos que están siguiendo desde la pestaña "Seguimiento" en el menú inferior.
+
+9. Preferencias y tema oscuro:
+> * Los usuarios pueden personalizar su experiencia cambiando las preferencias de la aplicación.
+> * Una de las opciones disponibles es cambiar el tema de la aplicación al modo oscuro.
+
+## CheapShark API
+
+La API de CheapShark ha sido la fuente de datos remoto de la aplicación, ha sido utilizada para obtener información de videojuegos, precios y ofertas en tiempo real. La integración con esta API ha permitido implementar funcionalidades como la búsqueda de videojuegos, el seguimiento de juegos, la visualización de detalles y ofertas, así como la navegación a las tiendas para realizar compras. Esta integración ha enriquecido la experiencia del usuario al proporcionarle datos actualizados y relevantes sobre videojuegos y precios.
+
+## Implementación de cada módulo
+
+![image](https://github.com/agarciadug/CheapGamesV2ASEE/assets/94077050/9febd50c-8aec-459a-89c7-74f8a18d8d53)
+
+* `MainActivityButtons` es una subclase de `AppCompatActivity` que implementa la lógica principal de la actividad principal de la aplicación. Se encarga de gestionar la barra de navegación inferior, cargar fragmentos en el contenedor, manejar eventos de selección de elementos del menú y configurar el modo claro/oscuro de la aplicación.
+
+* `MyApplication` es una subclase de `Application` que representa la clase de aplicación personalizada de la aplicación Android. En esta clase se crea una instancia de `AppContainer`, que se utiliza para mantener y administrar las dependencias de la aplicación. El método `onCreate` se sobrescribe para inicializar el `AppContainer` y asignarlo a la variable `appContainer`.
+
+* `InjectorUtils` proporciona métodos estáticos para inyectar dependencias en la aplicación, incluyendo la obtención de instancias de repositorios y factories para los diferentes componentes de la aplicación.
+
+* `AppContainer` es una clase que proporciona una instancia centralizada de varios componentes necesarios para la aplicación, como la base de datos, las fuentes de datos de red y los repositorios. Además, también contiene instancias de factories y otros componentes relacionados con la vista de la aplicación, como ViewModels. También incluye una instancia de la clase `UsuarioGlobal`, que representa un usuario global en la aplicación.
+
+* `AppExecutors` es una clase que proporciona instancias de ejecutores para hilos de disco, red y el hilo principal de la interfaz de usuario. Se implementa como un Singleton y utiliza ejecutores predefinidos de `java.util.concurrent.Executors` y un `MainThreadExecutor` personalizado para ejecutar comandos en el hilo principal.
+
+### Fragments y activities
+
+* `HomeFragment` es un fragmento que se muestra en la pantalla de inicio de la aplicación. Contiene una lista de las mejores ofertas de videojuegos y se encarga de mostrarlas en un RecyclerView. Utiliza un adaptador llamado `DealAdapter` para mostrar los elementos de la lista y se comunica con el repositorio de `BestDealsRepository` para obtener los datos de las mejores ofertas. El fragmento también utiliza un ViewModel llamado `HomeFragmentViewModel` para gestionar la lógica y la obtención de datos. Además, define un método `showBestDataView()` para mostrar la lista de ofertas cuando hay datos disponibles.
+
+* `AjustesFragment` es un fragmento de la interfaz de usuario que muestra la configuración de ajustes de usuario. Incluye la edición del nombre de usuario, email y contraseña, así como opciones para aplicar los cambios, cerrar sesión y eliminar la cuenta de usuario. Utiliza la clase `AppExecutors` para ejecutar operaciones en segundo plano en el hilo de disco.
+
+* `SettingsFragment` es un fragmento de la interfaz de usuario que muestra la configuración de ajustes de la aplicación. Incluye una preferencia de cambio de tema (modo oscuro) que se actualiza cuando el usuario cambia su estado. Utiliza la clase `AppCompatDelegate` para establecer el modo oscuro en toda la aplicación y se comunica con la actividad `MainActivityButtons` para aplicar los cambios visuales correspondientes. También utiliza `SharedPreferences` para almacenar el estado del modo oscuro y mantenerlo persistente.
+
+* `DetailVideogameActivity` es una actividad que muestra los detalles de un videojuego específico, incluyendo su imagen, título y una lista de ofertas relacionadas. También permite al usuario realizar un seguimiento del videojuego o dejar de seguirlo, según su estado actual. Utiliza adaptadores y un RecyclerView para mostrar la lista de ofertas y se comunica con la base de datos a través de la clase `CheapGamesDB`. Además, se encarga de cargar los datos del videojuego desde la intención y configurar la interfaz de usuario correspondiente.
+
+* `SearchVideogameFragment` es un fragmento que permite a los usuarios buscar videojuegos y muestra los resultados en un `RecyclerView` utilizando el adaptador `VideogameAdapter`. Se utiliza un `SearchView` para capturar las consultas de búsqueda y actualizar los resultados en tiempo real.
+
+* `TracingFragment` es un fragmento que muestra una lista de seguimiento de videojuegos. Utiliza un `RecyclerView` con un adaptador personalizado llamado `TracingAdapter` para mostrar los videojuegos en seguimiento. Los datos se obtienen de la base de datos local y se cargan en segundo plano utilizando la clase `AppExecutors`. Una vez que se obtienen los datos, se actualiza el `RecyclerView` con los videojuegos obtenidos.
