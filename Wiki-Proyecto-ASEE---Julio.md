@@ -209,3 +209,136 @@ La API de CheapShark ha sido la fuente de datos remoto de la aplicación, ha sid
 * `SearchVideogameFragment` es un fragmento que permite a los usuarios buscar videojuegos y muestra los resultados en un `RecyclerView` utilizando el adaptador `VideogameAdapter`. Se utiliza un `SearchView` para capturar las consultas de búsqueda y actualizar los resultados en tiempo real.
 
 * `TracingFragment` es un fragmento que muestra una lista de seguimiento de videojuegos. Utiliza un `RecyclerView` con un adaptador personalizado llamado `TracingAdapter` para mostrar los videojuegos en seguimiento. Los datos se obtienen de la base de datos local y se cargan en segundo plano utilizando la clase `AppExecutors`. Una vez que se obtienen los datos, se actualiza el `RecyclerView` con los videojuegos obtenidos.
+
+### Base de datos local (RoomDB)
+
+* `CheapGamesDB` es una clase de base de datos de Room, contiene tablas para los modelos `Usuario`, `ListaSeguimiento`, `Videogame`, `VideogameDeal` y `VideogameBest`. Utiliza el patrón Singleton y el método `getInstance()` para obtener la instancia de la base de datos. Proporciona métodos abstractos para acceder a los DAO correspondientes.
+
+* `ListaSeguimientoDao` es una interfaz de acceso a datos (DAO) de Room que proporciona métodos para insertar, obtener y eliminar seguimientos de la tabla "seguimiento". Incluye métodos como `insertarSeguimiento()`, `obtenerSeguimientos()`, `obtenerSeguido()` y `borrarSeguimiento()`, que realizan operaciones de inserción, consulta y eliminación en la base de datos.
+
+* `UsuarioDao` es una interfaz de acceso a datos (DAO) de Room que proporciona métodos para registrar usuarios, realizar inicio de sesión, actualizar y eliminar usuarios en la tabla "usuario". Incluye métodos como `registerUser()`, `login()`, `update()` y `delete()`, que realizan operaciones de inserción, consulta, actualización y eliminación en la base de datos. Estos métodos interactúan con la entidad `Usuario`.
+
+* `VideogameBestDao` es una interfaz de acceso a datos (DAO) de Room que proporciona métodos para interactuar con la tabla "videogameBest" en la base de datos. Incluye métodos como `bulkInsert()`, `getVideogamesBest()`, `getNumberVideogameBest()` y `deleteVideogamesBest()`. Estos métodos permiten insertar en masa los datos de los videojuegos mejor valorados, obtener una lista de los videojuegos mejor valorados como LiveData, obtener el número de videojuegos mejor valorados en la base de datos y eliminar los videojuegos mejor valorados de la tabla.
+
+* `VideogameDao` es una interfaz de acceso a datos (DAO) de Room que proporciona métodos para interactuar con la tabla "videogame" en la base de datos. Incluye métodos como `bulkInsert()`, `getVideogamesByTitle()`, `getNumberVideogamesByTitle()` y `deleteVideogamesByTitle()`. Estos métodos permiten insertar en masa los datos de los videojuegos, obtener una lista de videojuegos por título como LiveData, obtener el número de videojuegos por título en la base de datos y eliminar los videojuegos por título de la tabla.
+
+* `VideogameDealDao` es una interfaz de acceso a datos (DAO) de Room que proporciona métodos para interactuar con la tabla "videogameDeal" en la base de datos. Incluye métodos como `bulkInsert()`, `getVideogameDealByID()`, `getNumberVideogameDealByID()` y `deleteVideogameDealByID()`. Estos métodos permiten insertar en masa los datos de las ofertas de videojuegos, obtener una lista de ofertas de videojuegos por ID del juego como LiveData, obtener el número de ofertas de videojuegos por ID del juego en la base de datos y eliminar las ofertas de videojuegos por ID del juego de la tabla.
+
+### Modelo de datos
+
+* La clase `Videogame` es un modelo de datos utilizado en la aplicación. Esta clase representa un videojuego y tiene los siguientes atributos: `gameID`, `steamAppID`, `cheapest`, `cheapestDealID`, `external` y `thumb`. Estos atributos representan diferentes detalles del videojuego, como su ID, el ID de la aplicación en Steam, el precio más barato, el ID de la oferta más barata, la URL externa y la URL de la imagen en miniatura. La clase también implementa la interfaz `Parcelable` para permitir la transferencia de instancias de `Videogame` entre componentes de la aplicación.
+
+* La clase `Deal` es otro modelo de datos utilizado en la aplicación. Esta clase representa una oferta de videojuego y tiene los siguientes atributos: `title`, `gameID`, `storeID`, `dealID`, `price`, `salePrice`, `retailPrice`, `savings` y `thumb`. Estos atributos representan diferentes detalles de la oferta, como el título, el ID del juego, el ID de la tienda, el ID de la oferta, el precio, el precio de venta, el precio minorista, los ahorros y la URL de la imagen en miniatura. La clase también implementa la interfaz `Parcelable` para permitir la transferencia de instancias de `Deal` entre componentes de la aplicación.
+
+## Decisiones de diseño/implementación
+
+Se ha optado por optar como fuente de datos remota la API de CheapShark ya que provee de forma gratuita gran cantidad de datos acerca de los videojuegos así como sus ofertas de las diferentes tiendas.
+
+Se ha decidido que finalmente para acceder a la aplicación el usuario tenga que registrarse obligatoriamente ya que si no lo hacia las funcionalidades ofrecidas eran muy excasas.
+
+Como se ha comentado anteriormente el patrón más adecuado para cumplir las necesidades de la aplicación es el patrón _Bottom Navigation_ ya que el numero de pantallas es pequeño y así se dota a la aplicación de más simplicidad y rapidez de acceso desde cualquier pantalla. 
+
+## Listado de las pruebas implementadas
+
+Se han realizado pruebas utilizando Espresso y la función "Record Espresso Test" de Android Studio. Estas pruebas verifican la funcionalidad de la interfaz de usuario de la aplicación de manera automatizada. Espresso nos permite interactuar con los elementos de la interfaz, como botones y campos de texto, mientras que "Record Espresso Test" facilita la creación de las pruebas al generar automáticamente el código necesario. Esta combinación ha agilizado el proceso de pruebas.
+
+![image](https://github.com/agarciadug/CheapGamesV2ASEE/assets/94077050/15cbef66-9d7b-4502-a230-0067d0db6529)
+
+Si se ejecutan todos los test se puede exportar los resultados como HTML siendo este el resultado:
+
+![Pruebas](https://github.com/agarciadug/CheapGamesV2ASEE/assets/94077050/f3b86451-ae7b-4211-9b82-694cdc6ee92c)
+
+# Implementación de patrones arquitectónicos y diagrama de componentes
+
+## Patrones de diseño
+
+###  Patrón Model-View-ViewModel (MVVM)
+
+Para que la vista mantenga los datos correctamente en todo momento y sobrevivan a los cambios en el ciclo de vida de los componentes se han creado ViewModels. Para poder generar estos ViewModels, se ha creado una clase que implementa el patrón factory. Esta clase devuelve un ViewModel diferente dependiendo de cuál necesite cada elemento de la vista.
+
+Los diferentes ViewModels implementados son los siguientes:
+
+* DetailVideogameActivityViewModel: Esta clase implementa el patrón ViewModel en la arquitectura de Android, proporcionando una capa de abstracción entre la interfaz de usuario y los datos. Utiliza un repositorio de ofertas (DealRepository) para obtener y gestionar los datos relacionados con los videojuegos y las ofertas. Además, expone una LiveData<List<VideogameDeal>> que contiene las ofertas de videojuegos actuales, permitiendo a la interfaz de usuario observar y actualizar los cambios en tiempo real.
+
+* HomeFragmentViewModel: Esta clase implementa el patrón ViewModel en la arquitectura de Android y se utiliza en el fragmento de inicio (HomeFragment). Utiliza un repositorio de las mejores ofertas (BestDealsRepository) para obtener y gestionar los datos relacionados con los videojuegos y las mejores ofertas. Exponen una LiveData<List<VideogameBest>> que contiene los videojuegos con las mejores ofertas actuales, permitiendo a la interfaz de usuario observar y actualizar los cambios en tiempo real. Además, proporciona un método onRefresh() para actualizar los datos y obtener las últimas ofertas disponibles.
+
+* SearchVideogameFragmentViewModel: Esta clase implementa el patrón ViewModel en la arquitectura de Android y se utiliza en el fragmento de búsqueda (SearchVideogameFragment). Utiliza un repositorio de videojuegos (VideogameRepository) para obtener y gestionar los datos relacionados con los videojuegos y realizar búsquedas. Exponen una LiveData<List<Videogame>> que contiene los videojuegos coincidentes con el título de búsqueda actual, lo que permite a la interfaz de usuario observar y actualizar los cambios en tiempo real. Además, proporciona métodos para establecer el título de búsqueda, actualizar los datos y obtener los últimos resultados de búsqueda disponibles.
+
+### Patrón Repository
+
+* VideogameRepository: Esta clase es el repositorio de datos de videojuegos. Implementa el patrón Singleton y se encarga de gestionar los datos relacionados con los videojuegos. Utiliza una instancia de VideogameDao para acceder a la base de datos local y VideogameNetworkDataSource para obtener los datos desde la red.
+
+El repositorio expone métodos para establecer el título del videojuego, buscar y obtener los videojuegos actuales. También realiza operaciones de base de datos como la inserción y eliminación de videojuegos.
+
+El repositorio se encarga de sincronizar los datos de la red con la base de datos local y garantiza que se actualicen los datos en tiempo real mediante el uso de LiveData. Además, implementa una lógica para determinar si es necesario realizar una nueva solicitud de datos en función del tiempo transcurrido desde la última actualización y la disponibilidad de datos en la base de datos local.
+
+* DealRepository:Esta clase es el repositorio de datos de ofertas de videojuegos. Implementa el patrón Singleton y se encarga de gestionar los datos relacionados con las ofertas de videojuegos. Utiliza una instancia de `VideogameDealDao` para acceder a la base de datos local y `VideogameDetailNetworkDataSource` para obtener los datos desde la red.
+
+El repositorio expone métodos para establecer el ID del videojuego, buscar y obtener las ofertas de videojuegos actuales. También realiza operaciones de base de datos como la inserción y eliminación de ofertas de videojuegos.
+
+El repositorio se encarga de sincronizar los datos de la red con la base de datos local y garantiza que se actualicen los datos en tiempo real mediante el uso de `LiveData`. Además, implementa una lógica para determinar si es necesario realizar una nueva solicitud de datos en función del tiempo transcurrido desde la última actualización y la disponibilidad de datos en la base de datos local.
+
+* BestDealsRepository: Esta clase es el repositorio de datos de las mejores ofertas de videojuegos. Al igual que los otros repositorios, implementa el patrón Singleton y se encarga de gestionar los datos relacionados con las mejores ofertas de videojuegos. Utiliza una instancia de `VideogameBestDao` para acceder a la base de datos local y `VideogameBestNetworkDataSource` para obtener los datos desde la red.
+
+El repositorio expone métodos para obtener las mejores ofertas de videojuegos actuales y realizar una nueva solicitud de datos desde la red. También realiza operaciones de base de datos como la inserción y eliminación de las mejores ofertas de videojuegos.
+
+El repositorio se encarga de sincronizar los datos de la red con la base de datos local y garantiza que se actualicen los datos en tiempo real mediante el uso de `LiveData`. Además, implementa una lógica para determinar si es necesario realizar una nueva solicitud de datos en función del tiempo transcurrido desde la última actualización y la disponibilidad de datos en la base de datos local.
+
+### Patrón Singleton
+
+En esta aplicación, se utiliza el patrón Singleton en los repositorios para garantizar que solo exista una instancia del repositorio en toda la aplicación y proporcionar un punto centralizado de acceso a los datos.
+
+En cada repositorio (VideogameRepository, DealRepository y BestDealsRepository), se implementa un método estático llamado getInstance que devuelve la instancia del repositorio. Este método sigue el patrón Singleton y asegura que solo se cree una instancia del repositorio.
+
+Además el patrón singleton tambien se utiliza para la clase usuario globan donde se almacena el usuario que inicia sesión en la aplicación.
+
+En el método getInstance, se verifica si la instancia sInstance ya ha sido creada. Si es nula, se crea una nueva instancia del repositorio utilizando el constructor privado y se asigna a sInstance. Si ya existe una instancia, simplemente se devuelve la instancia existente.
+
+Al utilizar el patrón Singleton, se garantiza que todas las partes de la aplicación accedan a la misma instancia del repositorio, lo que evita la creación de múltiples instancias innecesarias y permite compartir los mismos datos y estado en toda la aplicación. Esto es especialmente útil cuando se trabaja con datos persistentes o cuando se necesita mantener la coherencia de los datos en diferentes partes del código.
+
+### Patrón Factory
+
+El patrón Factory se utiliza en la aplicación para crear instancias de los ViewModel necesarios en las diferentes partes de la interfaz de usuario.
+
+En lugar de crear directamente los ViewModel utilizando su constructor, se utiliza una clase de fábrica, como DetailVideogameViewModelFactory, que implementa el método create de la interfaz ViewModelProvider.Factory. Este método se encarga de crear y devolver una nueva instancia del ViewModel solicitado.
+
+El patrón Factory se utiliza en la aplicación para crear instancias de los ViewModel de manera centralizada y flexible. Proporciona una separación entre la creación de objetos y su uso, lo que facilita el mantenimiento y la adaptación de la creación de objetos en el futuro.
+
+### Patrón observer
+
+El patrón Observer se utiliza en la aplicación para establecer una comunicación entre los componentes de la interfaz de usuario y los datos subyacentes, como la base de datos o los servicios web. 
+
+En el contexto de la aplicación, se utilizan objetos LiveData para implementar el patrón Observer. Un objeto LiveData es un contenedor de datos observable que puede ser observado por uno o varios componentes, como actividades o fragmentos. Cuando los datos dentro del objeto LiveData cambian, se notifica a los componentes observadores para que puedan actualizar su interfaz de usuario.
+
+A continuación, se explica cómo se utiliza el patrón Observer en la aplicación:
+
+1. Creación de LiveData: Los datos que se desean observar se encapsulan dentro de objetos LiveData. Por ejemplo, en la clase `DealRepository`, se crean LiveData para representar los repositorios y las ofertas de videojuegos.
+
+2. Observación de LiveData: Los componentes de la interfaz de usuario, como las actividades o los fragmentos, se suscriben a los objetos LiveData mediante el método `observe()`. Esto permite que los componentes reciban actualizaciones cuando los datos cambian. Por ejemplo, en la clase `DealViewModel`, se observa el LiveData correspondiente a los repositorios y las ofertas de videojuegos.
+
+3. Actualización de los datos: Cuando los datos dentro de los objetos LiveData cambian, se notifica automáticamente a los componentes observadores. Esto se realiza mediante el método `setValue()` o `postValue()`. Por ejemplo, en la clase `DealRepository`, se actualizan los datos en la base de datos y se notifica a los observadores a través del objeto LiveData.
+
+4. Actualización de la interfaz de usuario: Cuando se reciben las actualizaciones de los datos, los componentes observadores pueden actualizar su interfaz de usuario en consecuencia. Por ejemplo, en las clase `BestDealsFragment`, se actualiza las lista de videojuegos y ofertas en respuesta a las actualizaciones de los LiveData correspondientes.
+
+## Diagrama de componentes
+
+![Diagrama_de_componentes drawio](https://github.com/agarciadug/CheapGamesV2ASEE/assets/94077050/f17d0114-c56c-47c7-b3e4-5dd20c5e1c56)
+
+
+# Aspectos estéticos
+
+* Logo de la aplicación: se ha creado un logo que aparece como icono de la aplicación y en diferentes partes de la interfaz. Para ello hemos modificado los archivos ic_launcher seleccionando la imagen correspondiente a nuestro icono, realizando los siguiente pasos: File > New > Image Asset > Poner dirección de la imagen en el path de Source Asset.
+
+* TextView: se ha creado un fichero XML y se le ha asociado para cambiar su estética con fondo blanco y bordes negros. Para aplicarlos se ha de especificar en cada TextView el diseño que se va a aplicar, concretamente tuvimos que incluir la siguiente línea en el archivo XML android:background="@drawable/edit_text_style".
+
+* Fondo de la aplicación: se ha establecido un fondo personalizado para la aplicación. Para ello hemos importado una imagen a la carpeta drawable con el fondo y en las actividades o fragments que queremos que se nos aplique el fondo hemos incluido la siguiente línea android:background="@drawable/fondoapp" al inicio del fichero XML en el que se declara el tipo de layout que se va a mostrar.
+
+* Elementos RecyclerView: se ha establecido un diseño para mostrar los datos de los videojuegos o las distintas ofertas que tiene un videojuego. Para ello hemos modificado el diseño en el archivo XML que se aplica al mostrar un objeto de un RecyclerView. 
+
+* Funcionalidad de tema oscuro: la aplicación se puede cambiar el tema a oscuro, con colores más apagados para visualizar la pantalla correctamente en situaciones con baja luminosidad
+
+Por ultimo, agradecer el trabajo que la ilustradora <a href="https://www.instagram.com/monikeey/">@monikey</a> ha realizado para dibujar el logo y fondo de nuestra aplicación.
+
+# Reflexión sobre el trabajo desarrollado
+
+La realización de este proyecto nos ha supuesto un gran desafío, hemos aprendido desde cero el funcionamiento de un entorno de desarrollo android como es Android Studio así como todas las herramientas utilizadas para crear aplicaciones Android. Al ser dos integrantes en el grupo el trabajo ha sido mayor pero no un impedimento para terminarlo ya que la comunicación y el trabajo en equipo ha sido constante. Este proyecto además al combinarlo con la asignatura de GPS nos ha ayudado a integrar esa planificación previamente realizada con la implementación del software, lo que nos servirá para un futuro trabajo. En resumen, ha sido un trabajo costoso pero gratificante al aprender bastante sobre Android, asentar mejor nuestros conocimientos de programación en Java y trabajar en equipo.
